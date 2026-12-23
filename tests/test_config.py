@@ -3,7 +3,8 @@ import pytest
 from ai_env_template.main import REQUIRED_KEYS, check_required_keys
 
 
-def test_required_key_is_present():
+def test_required_key_is_present(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     result = check_required_keys(REQUIRED_KEYS)
     assert result == "No missing keys"
 
