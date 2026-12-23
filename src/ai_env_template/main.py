@@ -1,5 +1,6 @@
 import os
 import platform
+
 import psutil
 from dotenv import load_dotenv
 
@@ -11,7 +12,7 @@ def check_required_keys(REQUIRED_KEYS):
     missing_keys = [key for key in REQUIRED_KEYS if not os.getenv(key)]
 
     if missing_keys:
-        raise EnvironmentError(
+        raise OSError(
             f"Missing required environment variables: {', '.join(missing_keys)}"
         )
     else:

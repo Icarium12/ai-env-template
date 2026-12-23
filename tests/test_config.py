@@ -1,7 +1,6 @@
 import pytest
 
-from ai_env_template.main import check_required_keys
-from ai_env_template.main import REQUIRED_KEYS
+from ai_env_template.main import REQUIRED_KEYS, check_required_keys
 
 
 def test_required_key_is_present():
